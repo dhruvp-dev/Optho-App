@@ -76,6 +76,10 @@ client.on('puppeteer_error', (error) => {
 // Core Functions
 // ======================
 export const initializeClient = async () => {
+    if (process.env.SKIP_WHATSAPP === '1' || process.env.SKIP_WHATSAPP === 'true') {
+        console.log('ℹ️ WhatsApp initialization skipped (SKIP_WHATSAPP enabled).');
+        return;
+    }
     try {
         await client.initialize();
     } catch (error) {

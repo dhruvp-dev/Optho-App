@@ -52,20 +52,20 @@ if (!(process.env.DB_URL || 'postgres://postgres:123456@localhost:5432/optho')) 
     process.exit(1);
 }
 
-const sslConfig = process.env.NODE_ENV === 'production'
+const sslConfig = process.env.DB_CA_CERT
     ? {
         rejectUnauthorized: true,
         ca: process.env.DB_CA_CERT
     }
-    : { rejectUnauthorized: false };
+    : (process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false });
 
 const db = new pg.Pool({
     connectionString: process.env.DB_URL || 'postgres://postgres:123456@localhost:5432/optho',
     ssl: sslConfig,
-    min: 2,
+    min: 1,
     max: 10,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 2000,
+    connectionTimeoutMillis: 10000,
 });
 
 // Simple error logging
